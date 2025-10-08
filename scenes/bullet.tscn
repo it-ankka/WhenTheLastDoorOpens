@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://b03u0wg60ka7j"]
+
+[ext_resource type="Script" path="res://scripts/components/HitboxComponent.cs" id="1_543kk"]
+[ext_resource type="Script" path="res://scripts/Bullet.cs" id="1_a3q6j"]
+[ext_resource type="Script" path="res://scripts/components/TrailComponent.cs" id="2_16imm"]
+
+[sub_resource type="Gradient" id="Gradient_m4fqc"]
+offsets = PackedFloat32Array(0.44, 0.553333, 0.9)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ueeh6"]
+size = Vector2(8, 4)
+
+[sub_resource type="Gradient" id="Gradient_1kuxq"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_67gta"]
+gradient = SubResource("Gradient_1kuxq")
+width = 8
+height = 4
+
+[node name="Bullet" type="Node2D" node_paths=PackedStringArray("Hitbox", "Sprite", "Ray")]
+script = ExtResource("1_a3q6j")
+Hitbox = NodePath("BulletObject/HitboxComponent")
+Sprite = NodePath("BulletObject/Sprite2D")
+Ray = NodePath("BulletObject/RayCast2D")
+Speed = 3000.0
+
+[node name="TrailComponent" type="Line2D" parent="."]
+position = Vector2(-1, 0)
+points = PackedVector2Array(-8, 0, 0, 0)
+width = 4.0
+gradient = SubResource("Gradient_m4fqc")
+script = ExtResource("2_16imm")
+
+[node name="BulletObject" type="Node2D" parent="."]
+position = Vector2(4, 0)
+
+[node name="HitboxComponent" type="Area2D" parent="BulletObject"]
+position = Vector2(-4, 0)
+collision_layer = 0
+collision_mask = 133
+script = ExtResource("1_543kk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletObject/HitboxComponent"]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_ueeh6")
+
+[node name="Sprite2D" type="Sprite2D" parent="BulletObject"]
+position = Vector2(-4, 0)
+texture = SubResource("GradientTexture2D_67gta")
+offset = Vector2(4, 0)
+
+[node name="RayCast2D" type="RayCast2D" parent="BulletObject"]
+position = Vector2(4, 0)
+target_position = Vector2(5, 0)
+collision_mask = 133
+collide_with_areas = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="BulletObject"]
+rect = Rect2(-50, -50, 100, 100)
+enable_node_path = NodePath("../..")
+
+[connection signal="screen_exited" from="BulletObject/VisibleOnScreenEnabler2D" to="." method="Destroy"]

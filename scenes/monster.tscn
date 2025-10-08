@@ -1,0 +1,433 @@
+[gd_scene load_steps=28 format=3 uid="uid://cy0daxw0jl1wg"]
+
+[ext_resource type="Script" path="res://scripts/Enemy.cs" id="1_0ide4"]
+[ext_resource type="Texture2D" uid="uid://batje3tjps4hj" path="res://assets/monster.png" id="1_54efl"]
+[ext_resource type="Script" path="res://scripts/components/SoundEffectPlayerComponent.cs" id="2_iawwh"]
+[ext_resource type="Texture2D" uid="uid://by2qvcaxs7wdk" path="res://assets/blood_splatter.png" id="2_spsbg"]
+[ext_resource type="Texture2D" uid="uid://brd5ug1hln1as" path="res://assets/monster_dead.png" id="3_6jknk"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="3_c73xe"]
+[ext_resource type="AudioStream" uid="uid://lfhnus5uko8" path="res://audio/Alien Beast 003.wav" id="3_xrnc5"]
+[ext_resource type="Script" path="res://scripts/components/HurtboxComponent.cs" id="4_5wrjd"]
+[ext_resource type="AudioStream" uid="uid://cjx84gieg3xs4" path="res://audio/Alien Beast 001.wav" id="5_iuljs"]
+[ext_resource type="Script" path="res://scripts/components/HitshapeComponent.cs" id="5_v10so"]
+[ext_resource type="AudioStream" uid="uid://sy24e7q6h7ld" path="res://audio/Alien Beast 002.wav" id="6_bnpp3"]
+[ext_resource type="Script" path="res://scripts/resources/AudioStreamGroupResource.cs" id="8_qihtp"]
+[ext_resource type="Script" path="res://scripts/components/VelocityComponent.cs" id="8_r4iwa"]
+[ext_resource type="Script" path="res://scripts/components/PhysicsPushComponent.cs" id="9_phx3v"]
+[ext_resource type="Script" path="res://scripts/components/DetectionComponent.cs" id="10_7dcr4"]
+[ext_resource type="Script" path="res://scripts/state/CompoundState.cs" id="11_p1dmy"]
+[ext_resource type="Script" path="res://scripts/state/ParallelState.cs" id="12_1gwri"]
+
+[sub_resource type="Resource" id="Resource_77djj"]
+script = ExtResource("8_qihtp")
+GroupName = &"scream"
+Streams = Array[AudioStream]([ExtResource("5_iuljs"), ExtResource("6_bnpp3"), ExtResource("3_xrnc5")])
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ng7gw"]
+radius = 25.0
+
+[sub_resource type="Animation" id="Animation_uxr0e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MonsterSprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MonsterSprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MonsterSprite:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MonsterSprite:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(24, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MonsterSprite:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MonsterCorpseSprite:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BloodSplatterSprite:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BloodSplatterSprite:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.2, 0.2)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_e6c4l"]
+resource_name = "attack"
+length = 0.2
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MonsterSprite:skew")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.523599, 0.523599, -0.523599, -0.523599, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MonsterSprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.16, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MonsterSprite:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.16, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(16, 0), Vector2(24, 0), Vector2(24, 0), Vector2(16, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HitshapeComponent")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.04),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Hit"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_6xify"]
+resource_name = "dead"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MonsterSprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MonsterCorpseSprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BloodSplatterSprite:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BloodSplatterSprite:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:modulate")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wkdgq"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MonsterSprite:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.0872665, 0.0, 0.0872665, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MonsterSprite:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yblgi"]
+_data = {
+"RESET": SubResource("Animation_uxr0e"),
+"attack": SubResource("Animation_e6c4l"),
+"dead": SubResource("Animation_6xify"),
+"walk": SubResource("Animation_wkdgq")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1htkn"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xfkgi"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u8mg4"]
+radius = 200.0
+
+[node name="Monster" type="CharacterBody2D" node_paths=PackedStringArray("EnemyState", "Health", "AnimPlayer", "Hitshape", "EnemyVelocityComponent", "Detection", "NavAgent", "SfxPlayer")]
+z_index = -1
+collision_layer = 4
+collision_mask = 135
+script = ExtResource("1_0ide4")
+EnemyState = NodePath("EnemyState")
+Health = NodePath("HealthComponent")
+AnimPlayer = NodePath("AnimationPlayer")
+Hitshape = NodePath("HitshapeComponent")
+EnemyVelocityComponent = NodePath("VelocityComponent")
+Detection = NodePath("DetectionComponent")
+NavAgent = NodePath("NavigationAgent2D")
+SfxPlayer = NodePath("SoundEffectPlayerComponent")
+
+[node name="EnemyState" type="Node" parent="."]
+script = ExtResource("11_p1dmy")
+
+[node name="Patrol" type="Node" parent="EnemyState"]
+script = ExtResource("12_1gwri")
+
+[node name="Follow" type="Node" parent="EnemyState"]
+script = ExtResource("12_1gwri")
+
+[node name="Attack" type="Node" parent="EnemyState"]
+script = ExtResource("12_1gwri")
+
+[node name="Dead" type="Node" parent="EnemyState"]
+script = ExtResource("12_1gwri")
+
+[node name="SoundEffectPlayerComponent" type="AudioStreamPlayer2D" parent="."]
+bus = &"Sfx"
+script = ExtResource("2_iawwh")
+SoundEffects = [SubResource("Resource_77djj")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_ng7gw")
+
+[node name="MonsterSprite" type="Sprite2D" parent="."]
+light_mask = 2
+texture = ExtResource("1_54efl")
+offset = Vector2(24, 0)
+
+[node name="MonsterCorpseSprite" type="Sprite2D" parent="."]
+visible = false
+light_mask = 2
+rotation = -0.0860638
+scale = Vector2(1.04898, 1.04898)
+texture = ExtResource("3_6jknk")
+offset = Vector2(24, 0)
+
+[node name="BloodSplatterSprite" type="Sprite2D" parent="."]
+visible = false
+light_mask = 2
+position = Vector2(14, -2)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_spsbg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_yblgi")
+}
+autoplay = "walk"
+
+[node name="HitshapeComponent" type="ShapeCast2D" parent="."]
+visible = false
+position = Vector2(34, 0)
+shape = SubResource("CircleShape2D_1htkn")
+target_position = Vector2(0, 0)
+collision_mask = 130
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_v10so")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_c73xe")
+MaxHealth = 1
+Health = 1
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+visible = false
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_5wrjd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+shape = SubResource("CircleShape2D_xfkgi")
+
+[node name="VelocityComponent" type="Node" parent="."]
+script = ExtResource("8_r4iwa")
+MaxSpeed = 200.0
+
+[node name="PhysicsPushComponent" type="Node" parent="." node_paths=PackedStringArray("Body")]
+script = ExtResource("9_phx3v")
+PushForce = 50.0
+Body = NodePath("..")
+
+[node name="DetectionComponent" type="Node2D" parent="." node_paths=PackedStringArray("SightRay", "HearingArea", "VisionArea")]
+visible = false
+script = ExtResource("10_7dcr4")
+SightRay = NodePath("SightRaycast")
+HearingArea = NodePath("HearingRange")
+VisionArea = NodePath("VisionCone")
+
+[node name="SightRaycast" type="RayCast2D" parent="DetectionComponent"]
+target_position = Vector2(50, 0)
+
+[node name="VisionCone" type="Area2D" parent="DetectionComponent"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DetectionComponent/VisionCone"]
+polygon = PackedVector2Array(13, 0, 1000, 500, 1172, -6, 1000, -500)
+
+[node name="HearingRange" type="Area2D" parent="DetectionComponent"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionComponent/HearingRange"]
+shape = SubResource("CircleShape2D_u8mg4")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[connection signal="StatePhysicsProcess" from="EnemyState/Patrol" to="." method="PatrolPhysicsProcess"]
+[connection signal="StateEnter" from="EnemyState/Follow" to="." method="FollowEnter"]
+[connection signal="StateProcess" from="EnemyState/Follow" to="." method="FollowPhysicsProcess"]
+[connection signal="StateEnter" from="EnemyState/Attack" to="." method="AttackEnter"]
+[connection signal="StateEnter" from="EnemyState/Dead" to="." method="DeadEnter"]
+[connection signal="HurtboxEntered" from="HurtboxComponent" to="HealthComponent" method="UpdateHealth"]

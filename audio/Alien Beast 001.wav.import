@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cjx84gieg3xs4"
+path="res://.godot/imported/Alien Beast 001.wav-e84c84777e15ee04fd8ee0aa186e0b9a.sample"
+
+[deps]
+
+source_file="res://audio/Alien Beast 001.wav"
+dest_files=["res://.godot/imported/Alien Beast 001.wav-e84c84777e15ee04fd8ee0aa186e0b9a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

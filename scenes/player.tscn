@@ -1,0 +1,665 @@
+[gd_scene load_steps=44 format=3 uid="uid://monycxwnrcsi"]
+
+[ext_resource type="Script" path="res://scripts/Player.cs" id="1_i6dup"]
+[ext_resource type="Texture2D" uid="uid://dulp5ig0ojhd6" path="res://assets/flashlight.png" id="2_71d0p"]
+[ext_resource type="Script" path="res://scripts/components/SoundEffectPlayerComponent.cs" id="2_ccgbp"]
+[ext_resource type="Script" path="res://scripts/components/HurtboxComponent.cs" id="3_7dqbl"]
+[ext_resource type="Script" path="res://scripts/state/CompoundState.cs" id="3_44lr6"]
+[ext_resource type="AudioStream" uid="uid://bwk6jj8ayrtfh" path="res://audio/player_hit.wav" id="3_252wn"]
+[ext_resource type="Script" path="res://scripts/components/VelocityComponent.cs" id="3_a7on3"]
+[ext_resource type="Script" path="res://scripts/components/HealthComponent.cs" id="3_dbqyk"]
+[ext_resource type="Script" path="res://scripts/components/HitshapeComponent.cs" id="3_dqgbf"]
+[ext_resource type="Script" path="res://scripts/resources/AudioStreamGroupResource.cs" id="4_0hx2t"]
+[ext_resource type="Script" path="res://scripts/state/ParallelState.cs" id="4_ygmp2"]
+[ext_resource type="Texture2D" uid="uid://b15usqn7ubn6e" path="res://assets/player_wielding_gun.png" id="5_2o3dd"]
+[ext_resource type="Texture2D" uid="uid://dkm0fmvh6ypvh" path="res://assets/player_axe_slash.png" id="5_noubk"]
+[ext_resource type="Script" path="res://scripts/EquipItemState.cs" id="6_4y6mp"]
+[ext_resource type="Texture2D" uid="uid://i615w58c1jr2" path="res://assets/player_wielding_axe.png" id="6_ygiiy"]
+[ext_resource type="Resource" uid="uid://bbeecka4ogs5w" path="res://resources/axe.tres" id="7_qblb2"]
+[ext_resource type="Texture2D" uid="uid://uinwtjr3s056" path="res://assets/axe_slash.png" id="7_qpy4o"]
+[ext_resource type="Script" path="res://scripts/Axe.cs" id="8_1ty5g"]
+[ext_resource type="Texture2D" uid="uid://b75yf0rlrtqkk" path="res://assets/muzzle_flash.png" id="9_qtpp0"]
+[ext_resource type="Resource" uid="uid://bd86bktpeqnx8" path="res://resources/shotgun.tres" id="12_eecq8"]
+[ext_resource type="Shader" path="res://assets/lowres.gdshader" id="12_kwnkp"]
+[ext_resource type="Script" path="res://scripts/Shotgun.cs" id="12_o2ygd"]
+[ext_resource type="Script" path="res://scripts/components/PhysicsPushComponent.cs" id="14_wltv8"]
+[ext_resource type="Script" path="res://scripts/components/InteractorComponent.cs" id="15_iptv4"]
+
+[sub_resource type="Resource" id="Resource_yvpxn"]
+script = ExtResource("4_0hx2t")
+GroupName = &"damaged"
+Streams = Array[AudioStream]([ExtResource("3_252wn")])
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e3py4"]
+radius = 25.0
+
+[sub_resource type="Gradient" id="Gradient_8v5g3"]
+offsets = PackedFloat32Array(0, 0.649351)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_30ndm"]
+gradient = SubResource("Gradient_8v5g3")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Animation" id="Animation_ki62u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Items:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Items/Axe/AxeSlashTrail:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Items/Axe/AxeSlashSprite:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.605629]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Items/Axe/AxeSlashSprite:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Items/Axe/AxeSlashTrail:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Items/Axe/AxeSlashTrail:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Items/Gun/MuzzleFlash:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Items/Gun/GunWieldSprite:offset")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(16, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Items/Gun/MuzzleFlash:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Items:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.0872665]
+}
+
+[sub_resource type="Animation" id="Animation_u5uag"]
+resource_name = "axe_swing"
+length = 0.3
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Items/Axe/AxeSlashTrail:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Items/Axe/AxeSlashSprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.22, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.785398, -0.785398, -0.785398, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Items/Axe/AxeWieldSprite:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Items/Axe/AxeSlashSprite:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Items/Axe/AxeSlashTrail:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Items/Axe/AxeSlashTrail:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.05, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(1, 1)]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("HitshapeComponent")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.02),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Hit"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_pef1a"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Items:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mykmo"]
+resource_name = "shoot_out_of_ammo"
+length = 0.2
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Items/Gun/GunWieldSprite:offset")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(16, 0), Vector2(14, 0), Vector2(16, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ublut"]
+resource_name = "shoot"
+length = 0.2
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Items/Gun/MuzzleFlash:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Items/Gun/GunWieldSprite:offset")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(16, 0), Vector2(10, 0), Vector2(16, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Items/Gun/MuzzleFlash:modulate")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yxdc1"]
+resource_name = "walk"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Items:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Items:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.0872665, 0.0872665, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sb575"]
+_data = {
+"RESET": SubResource("Animation_ki62u"),
+"axe_swing": SubResource("Animation_u5uag"),
+"idle": SubResource("Animation_pef1a"),
+"out_of_ammo": SubResource("Animation_mykmo"),
+"shoot": SubResource("Animation_ublut"),
+"walk": SubResource("Animation_yxdc1")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wpgw1"]
+shader = ExtResource("12_kwnkp")
+shader_parameter/pixel_size = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_l0e5e"]
+font_size = 48
+
+[sub_resource type="GDScript" id="GDScript_jwnk6"]
+script/source = "extends Label
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta):
+	var time = Time.get_time_dict_from_system()
+	text = \"%02d:%02d\" % [time.hour, time.minute]
+"
+
+[sub_resource type="GDScript" id="GDScript_6utfc"]
+script/source = "extends ProgressBar
+
+@onready var health = %HealthComponent;
+
+func _ready():
+	if(not health):
+		return
+	value = (health.Health / health.MaxHealth) * 100
+# Called when the node enters the scene tree for the first time.
+func update_health_bar(_change: int, newHealth: int):
+	if(not health):
+		return
+	value = (newHealth / health.MaxHealth) * 100
+"
+
+[sub_resource type="GDScript" id="GDScript_gqwir"]
+script/source = "extends Label
+
+signal ammo_update(cur_ammo: int, max_ammo: int)
+
+func _ready():
+	ammo_update.connect(_on_ammo_count_update)
+
+func _on_ammo_count_update(cur_ammo: int, max_ammo: int):
+	text = \"◉\".repeat(cur_ammo) + \"◎\".repeat(max_ammo - cur_ammo)
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r8f5i"]
+radius = 32.0
+height = 86.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pkd83"]
+radius = 25.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bcwha"]
+radius = 25.0
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("GeneralState", "EquipState", "SfxPlayer", "AnimPlayer", "Health", "PlayerVelocityComponent", "Interactor")]
+collision_layer = 2
+collision_mask = 129
+motion_mode = 1
+script = ExtResource("1_i6dup")
+GeneralState = NodePath("PlayerState/GeneralCompoundState")
+EquipState = NodePath("PlayerState/EquippedCompoundState")
+SfxPlayer = NodePath("SoundEffectPlayerComponent")
+AnimPlayer = NodePath("AnimationPlayer")
+Health = NodePath("HealthComponent")
+PlayerVelocityComponent = NodePath("VelocityComponent")
+Interactor = NodePath("InteractorComponent")
+
+[node name="SoundEffectPlayerComponent" type="AudioStreamPlayer2D" parent="."]
+bus = &"Sfx"
+script = ExtResource("2_ccgbp")
+SoundEffects = [SubResource("Resource_yvpxn")]
+
+[node name="WeaponSoundEffectPlayerComponent2" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("2_ccgbp")
+
+[node name="PlayerState" type="Node" parent="."]
+script = ExtResource("4_ygmp2")
+
+[node name="GeneralCompoundState" type="Node" parent="PlayerState"]
+script = ExtResource("3_44lr6")
+
+[node name="Move" type="Node" parent="PlayerState/GeneralCompoundState"]
+script = ExtResource("4_ygmp2")
+
+[node name="Action" type="Node" parent="PlayerState/GeneralCompoundState"]
+script = ExtResource("4_ygmp2")
+
+[node name="EquippedCompoundState" type="Node" parent="PlayerState"]
+script = ExtResource("3_44lr6")
+
+[node name="AxeState" type="Node" parent="PlayerState/EquippedCompoundState" node_paths=PackedStringArray("Item")]
+script = ExtResource("6_4y6mp")
+Item = NodePath("../../../Items/Axe")
+
+[node name="ShotgunState" type="Node" parent="PlayerState/EquippedCompoundState" node_paths=PackedStringArray("Item")]
+script = ExtResource("6_4y6mp")
+Item = NodePath("../../../Items/Gun")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_e3py4")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="AudioListener2D" type="AudioListener2D" parent="Camera2D"]
+current = true
+
+[node name="Light" type="Node2D" parent="."]
+
+[node name="FlashlightShadowLight" type="PointLight2D" parent="Light"]
+blend_mode = 2
+range_layer_min = -100
+range_item_cull_mask = 3
+shadow_enabled = true
+texture = ExtResource("2_71d0p")
+offset = Vector2(480, 0)
+texture_scale = 2.0
+
+[node name="FlashlightTextureLight2" type="PointLight2D" parent="Light"]
+shadow_item_cull_mask = 2
+texture = ExtResource("2_71d0p")
+offset = Vector2(480, 0)
+texture_scale = 2.0
+
+[node name="PlayerShadowLight" type="PointLight2D" parent="Light"]
+range_layer_min = -100
+range_item_cull_mask = 3
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_30ndm")
+texture_scale = 3.0
+
+[node name="PlayerTextureLight" type="PointLight2D" parent="Light"]
+texture = SubResource("GradientTexture2D_30ndm")
+texture_scale = 3.0
+
+[node name="Items" type="Node2D" parent="."]
+rotation = -0.0872665
+
+[node name="Axe" type="Node2D" parent="Items" node_paths=PackedStringArray("HitShape", "AnimPlayer")]
+unique_name_in_owner = true
+script = ExtResource("8_1ty5g")
+Stats = ExtResource("7_qblb2")
+HitShape = NodePath("../../HitshapeComponent")
+AnimPlayer = NodePath("../../AnimationPlayer")
+
+[node name="AxeWieldSprite" type="Sprite2D" parent="Items/Axe"]
+use_parent_material = true
+texture = ExtResource("6_ygiiy")
+offset = Vector2(12, 0)
+
+[node name="AxeSlashSprite" type="Sprite2D" parent="Items/Axe"]
+visible = false
+rotation = 0.605629
+texture = ExtResource("5_noubk")
+offset = Vector2(18, 0)
+
+[node name="AxeSlashTrail" type="Sprite2D" parent="Items/Axe"]
+visible = false
+position = Vector2(43, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_qpy4o")
+offset = Vector2(0, -4)
+
+[node name="Gun" type="Node2D" parent="Items" node_paths=PackedStringArray("Muzzle", "AnimPlayer")]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("12_o2ygd")
+Stats = ExtResource("12_eecq8")
+Muzzle = NodePath("../../Muzzle")
+AnimPlayer = NodePath("../../AnimationPlayer")
+
+[node name="GunWieldSprite" type="Sprite2D" parent="Items/Gun"]
+use_parent_material = true
+texture = ExtResource("5_2o3dd")
+offset = Vector2(16, 0)
+
+[node name="MuzzleFlash" type="Sprite2D" parent="Items/Gun"]
+visible = false
+position = Vector2(71, 0)
+texture = ExtResource("9_qtpp0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_sb575")
+}
+autoplay = "idle"
+
+[node name="Muzzle" type="Node2D" parent="."]
+position = Vector2(48, 0)
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Pixelation" type="ColorRect" parent="Hud"]
+z_index = 10
+material = SubResource("ShaderMaterial_wpgw1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Clock" type="Label" parent="Hud"]
+custom_minimum_size = Vector2(152, 52)
+offset_right = 152.0
+offset_bottom = 67.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "00:00"
+label_settings = SubResource("LabelSettings_l0e5e")
+horizontal_alignment = 1
+script = SubResource("GDScript_jwnk6")
+
+[node name="HealthBar" type="ProgressBar" parent="Hud"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -51.0
+offset_right = 76.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+value = 50.0
+show_percentage = false
+script = SubResource("GDScript_6utfc")
+
+[node name="AmmoCount" type="Label" parent="Hud"]
+custom_minimum_size = Vector2(104, 52)
+offset_top = 581.0
+offset_right = 104.0
+offset_bottom = 648.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "◉◉"
+label_settings = SubResource("LabelSettings_l0e5e")
+horizontal_alignment = 1
+script = SubResource("GDScript_gqwir")
+
+[node name="VelocityComponent" type="Node" parent="."]
+script = ExtResource("3_a7on3")
+
+[node name="HitshapeComponent" type="ShapeCast2D" parent="."]
+visible = false
+position = Vector2(29, 0)
+shape = SubResource("CapsuleShape2D_r8f5i")
+target_position = Vector2(0, 0)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("3_dqgbf")
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+visible = false
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_7dqbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+shape = SubResource("CircleShape2D_pkd83")
+
+[node name="HealthComponent" type="Node" parent="."]
+unique_name_in_owner = true
+process_priority = 1
+script = ExtResource("3_dbqyk")
+MaxHealth = 1000
+Health = 1000
+
+[node name="PhysicsPushComponent" type="Node" parent="." node_paths=PackedStringArray("Body")]
+script = ExtResource("14_wltv8")
+Body = NodePath("..")
+
+[node name="InteractorComponent" type="Area2D" parent="."]
+visible = false
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("15_iptv4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractorComponent"]
+shape = SubResource("CircleShape2D_bcwha")
+
+[connection signal="StateInput" from="PlayerState/GeneralCompoundState/Move" to="." method="MoveStateInput"]
+[connection signal="StatePhysicsProcess" from="PlayerState/GeneralCompoundState/Move" to="." method="MoveStatePhysicsProcess"]
+[connection signal="StateEnter" from="PlayerState/GeneralCompoundState/Action" to="." method="ActionEnter"]
+[connection signal="StateInput" from="PlayerState/EquippedCompoundState" to="." method="EquippedItemStateInput"]
+[connection signal="HurtboxEntered" from="HurtboxComponent" to="HealthComponent" method="UpdateHealth"]
+[connection signal="HealthUpdate" from="HealthComponent" to="Hud/HealthBar" method="update_health_bar"]

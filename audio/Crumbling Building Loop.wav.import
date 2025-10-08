@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ch2xlbwqb7idv"
+path="res://.godot/imported/Crumbling Building Loop.wav-865447f440eb09d69589faf06bf9d947.sample"
+
+[deps]
+
+source_file="res://audio/Crumbling Building Loop.wav"
+dest_files=["res://.godot/imported/Crumbling Building Loop.wav-865447f440eb09d69589faf06bf9d947.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

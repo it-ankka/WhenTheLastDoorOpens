@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GunResource" load_steps=3 format=3 uid="uid://bd86bktpeqnx8"]
+
+[ext_resource type="PackedScene" uid="uid://b03u0wg60ka7j" path="res://scenes/bullet.tscn" id="1_yenx6"]
+[ext_resource type="Script" path="res://scripts/resources/GunResource.cs" id="2_1j83n"]
+
+[resource]
+script = ExtResource("2_1j83n")
+BulletScene = ExtResource("1_yenx6")
+AmmoCapacity = 2
+AmmoReserveCapacity = 4
+ReloadTime = 2.0
+ShotPelletCount = 5
+ShotSpread = 15.0
+Damage = 1
